@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snooker Shoot Out 2026 – kaveriveikkaus</title>
+<style>
+:root{--bg:#f6f5f1;--fg:#1d1d1b;--mut:#6b6a64;--card:#fff;--line:#dedbd2;--acc:#0f6b4f;--warn:#9a3412}
+@media (prefers-color-scheme:dark){:root{--bg:#171714;--fg:#ecebe6;--mut:#9c9a92;--card:#22221e;--line:#3a3a34;--acc:#4fc3a1;--warn:#f0a070}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:860px;margin:auto;padding:20px}
+h1{font-size:1.6rem;margin:.2em 0}
+h2{font-size:1.1rem;margin:1.2em 0 .5em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.muted{color:var(--mut);font-size:.9rem}
+.match{padding:8px 0;border-bottom:1px solid var(--line)}
+.match:last-child{border:0}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.picks label{display:flex;gap:6px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.picks label.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+input[type=radio]{accent-color:var(--acc)}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+button,input[type=text],select,textarea{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+textarea{width:100%;font-size:.85rem}
+button{background:var(--acc);color:#fff;border-color:var(--acc);cursor:pointer}
+button.sec{background:transparent;color:var(--fg);border-color:var(--line)}
+select{max-width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.row>span{flex:1;min-width:200px}
+.status{min-height:1.4em;margin:8px 0;color:var(--mut)}
+.status.err{color:var(--warn)}
+code{font-size:.85em;word-break:break-all}
+@media (max-width:560px){.picks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Snooker Shoot Out 2026 – kaveriveikkaus</h1>
+<p class="muted">Turnaus 9.–12.12.2026, Blackpool. Veikkaa ykköskierroksen 64 ottelun voittajat ja koko turnauksen voittaja. Pisteet: 1 p. oikeasta ykköskierroksen voittajasta, 5 p. oikeasta turnauksen voittajasta.</p>
+<div id="app"></div>
+</main>
+<script>
+const MATCHES = [[1,"ke","Alfie Burden","Fergal Quinn"],[2,"ke","Mark Allen","Robert Milkins (a)"],[3,"ke","Michael Larkov","Mahmoud El Hareedy"],[4,"ke","Liam Pullen","Onyee Ng (f)"],[5,"ke","Steven Wardropper (a)","Riley Powell (a)"],[6,"ke","Sean O'Sullivan","Gong Chenzhi"],[7,"ke","Matthew Stevens","Zhang Anda"],[8,"ke","Joe O'Connor","Chang Bingyu"],[9,"ke","Hossein Vafaei","Mitchell Mann"],[10,"ke","Jamie Clarke","Deng Haohui"],[11,"ke","Edward Jones (a)","Vladislav Gradinari (a)"],[12,"ke","Phil O'Kane","Michal Szubarczyk"],[13,"ke","Daniel Wells","Shaun Liu (a)"],[14,"ke","Louis Heathcote","Lan Yuhao"],[15,"ke","Jiang Jun","Luca Brecel"],[16,"ke","Oliver Sykes","Shaun Murphy"],[17,"ke","Bai Yulu (f)","Wu Yize"],[18,"ke","Ross Muir","Oliver Lines"],[19,"ke","Ben Woollaston","David Lilley"],[20,"ke","Jack Bradford (a)","Connor Benzey"],[21,"ke","Liam Davies","Xu Yichen"],[22,"ke","Paul Norris","Florian Nüßle"],[23,"ke","Elliot Slessor","Jimmy Robertson"],[24,"ke","Stuart Bingham","David Gilbert"],[25,"ke","Craig Steadman","Gao Yang"],[26,"ke","Luo Zetao","Ben Mertens"],[27,"ke","Mark Joyce (a)","Ian Burns"],[28,"ke","Xiao Guodong","Ricky Walden"],[29,"ke","David Grace","Stuart Carrington"],[30,"ke","Duane Jones (a)","Zhao Hanyang"],[31,"ke","Aaron Hill","Mateusz Baranowski"],[32,"ke","Allan Taylor (a)","Jimmy White"],[33,"to","Jack Lisowski","Michael Holt"],[34,"to","He Guoqiang","Liu Hongyu"],[35,"to","Dermot Kelly (a)","Dylan Emery"],[36,"to","Reanne Evans (f)","Matthew Selt"],[37,"to","Huang Jiahao","Steven Hallworth"],[38,"to","Jordan Brown","Liu Wenwei"],[39,"to","Liam Highfield","Hammad Miah"],[40,"to","Andrew Higginson","Thepchaiya Un-Nooh"],[41,"to","Noppon Saengkham","Xu Si"],[42,"to","Yuan Sijun","Zak Surety"],[43,"to","Cheung Ka Wai","Yao Pengcheng"],[44,"to","Darragh Gallagher (a)","Daniel Womersley (a)"],[45,"to","Long Zehuang","Dean Young (a)"],[46,"to","Patrick Whelan (a)","Si Jiahui"],[47,"to","Stan Moody","Mina Awad"],[48,"to","Ali Carter","Zhou Yuelong"],[49,"to","Chris Wakelin","Martin O'Donnell"],[50,"to","Alexander Ursenbacher","Jackson Page"],[51,"to","Joshua Thomond (a)","Kaylan Patel (a)"],[52,"to","Ishpreet Singh Chadha","Lyu Haotian"],[53,"to","Anton Kazakov","Chatchapong Nasa"],[54,"to","Sahil Nayyar","Leone Crowley"],[55,"to","Fan Zhengyi","Gary Wilson"],[56,"to","Oliver Brown","Iulian Boiko"],[57,"to","Tom Ford","Antoni Kowalski"],[58,"to","Ashley Hugill","Thanawat Tirapongpaiboon"],[59,"to","Julien Leclercq","Jamie Jones"],[60,"to","Liam Graham","Sam Craigie"],[61,"to","Pang Junxu","Mark J Williams"],[62,"to","Ashley Carty","Ryan Day"],[63,"to","Wang Xinbo","Lei Peifan"],[64,"to","Zhao Xintong","Liu Yang"]];
+const ALL = [...new Set(MATCHES.flatMap(m => [m[2], m[3]]))].sort((a, b) => a.localeCompare(b, 'fi'));
+const KEY = 'snooker-shootout-2026';
+const PREFIX = 'SNK1:';
+const app = document.getElementById('app');
+const BASE = location.href.split('#')[0];
+let hash = '';
+try { hash = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+let S = load();
+let msg = {t: '', err: false};
+let draft = null;
+
+function load() {
+  try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && Array.isArray(v.participants)) return v; } catch (e) {}
+  return {locked: false, champion: null, results: {}, participants: []};
+}
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { return false; }
+}
+function note(t, err = false) { msg = {t, err}; render(); }
+
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') n.className = v;
+    else if (k === 'on') for (const [ev, fn] of Object.entries(v)) n.addEventListener(ev, fn);
+    else if (typeof v !== 'string' && k in n) n[k] = v;
+    else n.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) {
+    if (c == null || c === false) continue;
+    n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return n;
+}
+
+function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))); }
+function dec(s) { return JSON.parse(decodeURIComponent(escape(atob(s)))); }
+function nameOf(token) { const i = token.lastIndexOf('.'); return i > 0 ? token.slice(0, i) : token; }
+
+function score(p) {
+  let pts = 0, ok = 0, n = 0;
+  for (const m of MATCHES) {
+    const r = S.results[m[0]];
+    if (!r) continue;
+    n++;
+    if (p.picks[m[0]] === r) { pts += 1; ok++; }
+  }
+  if (S.champion && p.champion && p.champion === S.champion) { pts += 5; ok++; }
+  return {pts, ok, n};
+}
+
+function matchRows(picks, onPick, locked) {
+  return MATCHES.map(m => {
+    const row = el('div', {class: 'match'}, el('div', {class: 'muted'}, m[0] + '. ' + (m[1] === 'ke' ? 'ke 9.12.' : 'to 10.12.')));
+    const box = el('div', {class: 'picks'});
+    for (const name of [m[2], m[3]]) {
+      const input = el('input', {type: 'radio', name: 'm' + m[0], value: name, checked: picks[m[0]] === name, disabled: locked});
+      input.addEventListener('change', () => {
+        onPick(m[0], name);
+        box.querySelectorAll('label').forEach(l => l.classList.toggle('on', l.querySelector('input').value === name));
+      });
+      box.append(el('label', {class: picks[m[0]] === name ? 'on' : ''}, input, name));
+    }
+    row.append(box);
+    return row;
+  });
+}
+
+function personalView(token) {
+  const name = nameOf(token);
+  if (!draft || draft.t !== token) draft = {t: token, p: {}, ch: ''};
+  const card = el('section', {class: 'card'}, el('h2', {}, 'Veikkauksesi: ' + name));
+  card.append(...matchRows(draft.p, (id, v) => { draft.p[id] = v; }, false));
+  const champSel = el('select', {on: {change: e => { draft.ch = e.target.value; }}},
+    el('option', {value: ''}, '— valitse —'),
+    ALL.map(n => el('option', {value: n, selected: draft.ch === n}, n)));
+  const out = el('textarea', {rows: 3, readonly: true, placeholder: 'Veikkauskoodi ilmestyy tähän'});
+  const count = () => Object.keys(draft.p).length;
+  card.append(el('h2', {}, 'Koko turnauksen voittaja'), champSel,
+    el('div', {class: 'row'},
+      el('button', {on: {click: () => {
+        out.value = PREFIX + enc({t: token, p: draft.p, ch: draft.ch || null});
+        note('Koodi luotu. Veikkauksia: ' + count() + '/64' + (draft.ch ? '' : ', turnauksen voittaja puuttuu') + '. Kopioi koodi ja lähetä organisaattorille.');
+      }}}, 'Luo veikkauskoodi'),
+      el('button', {class: 'sec', on: {click: () => {
+        out.select();
+        if (navigator.clipboard) navigator.clipboard.writeText(out.value).then(() => note('Koodi kopioitu. Lähetä se organisaattorille.'), () => note('Kopiointi ei onnistunut. Valitse koodi käsin ja kopioi.', true));
+        else note('Valitse koodi käsin ja kopioi.', true);
+      }}}, 'Kopioi koodi')),
+    out,
+    el('p', {class: 'muted'}, 'Muutat veikkauksiasi milloin tahansa ja luot uuden koodin. Organisaattori käyttää viimeisintä lähettämääsi koodia.'));
+  return card;
+}
+
+function importCode(txt) {
+  let o;
+  try { o = dec(txt.trim().replace(/^SNK1:/, '')); } catch (e) { return note('Koodi ei ole kelvollinen.', true); }
+  const p = S.participants.find(x => x.token === o.t);
+  if (!p) return note('Osallistujaa ei löytynyt. Tarkista, että koodi on oikean kaverin.', true);
+  if (S.locked) return note('Veikkaukset on lukittu, koodia ei tuoda.', true);
+  p.picks = o.p || {};
+  p.champion = o.ch || null;
+  persist();
+  note('Veikkaus tuotu: ' + p.name + ' (' + Object.keys(p.picks).length + '/64).');
+}
+
+function adminView() {
+  const wrap = el('div');
+  const nameIn = el('input', {type: 'text', placeholder: 'Nimi'});
+  wrap.append(el('section', {class: 'card'}, el('h2', {}, 'Osallistujat ja linkit'),
+    el('div', {class: 'row'}, nameIn, el('button', {on: {click: () => {
+      const n = nameIn.value.trim();
+      if (!n) return;
+      S.participants.push({token: n + '.' + Math.random().toString(36).slice(2, 8), name: n, picks: {}, champion: null});
+      persist();
+      note('Osallistuja lisätty.');
+    }}}, 'Lisää')),
+    S.participants.length
+      ? el('table', {}, S.participants.map(p => el('tr', {},
+          el('td', {}, p.name),
+          el('td', {}, Object.keys(p.picks).length ? Object.keys(p.picks).length + '/64' : 'ei veikkausta'),
+          el('td', {}, el('code', {}, BASE + '#' + encodeURIComponent(p.token))),
+          el('td', {}, el('button', {class: 'sec', on: {click: () => {
+            S.participants = S.participants.filter(x => x !== p);
+            persist(); note('Osallistuja poistettu.');
+          }}}, 'Poista')))))
+      : el('p', {class: 'muted'}, 'Ei osallistujia vielä.')));
+
+  const importIn = el('textarea', {rows: 4, placeholder: 'Liitä kaverin veikkauskoodi tähän'});
+  wrap.append(el('section', {class: 'card'}, el('h2', {}, 'Tuo veikkaus'),
+    importIn,
+    el('div', {class: 'row'}, el('button', {on: {click: () => importCode(importIn.value)}}, 'Tuo koodi'))));
+
+  const selects = {};
+  const resCard = el('section', {class: 'card'}, el('h2', {}, 'Ottelutulokset'),
+    el('p', {class: 'muted'}, 'Valitse voittaja pelatun ottelun jälkeen. Tyhjä = ei vielä pelattu.'));
+  for (const m of MATCHES) {
+    const s = el('select', {},
+      el('option', {value: ''}, '—'),
+      el('option', {value: m[2], selected: S.results[m[0]] === m[2]}, m[2]),
+      el('option', {value: m[3], selected: S.results[m[0]] === m[3]}, m[3]));
+    selects[m[0]] = s;
+    resCard.append(el('div', {class: 'row'}, el('span', {}, m[0] + '. ' + m[2] + ' v ' + m[3]), s));
+  }
+  const champSel = el('select', {}, el('option', {value: ''}, '— ei vielä —'),
+    ALL.map(n => el('option', {value: n, selected: S.champion === n}, n)));
+  resCard.append(el('h2', {}, 'Turnauksen voittaja'), champSel,
+    el('div', {class: 'row'}, el('button', {on: {click: () => {
+      for (const m of MATCHES) {
+        const v = selects[m[0]].value;
+        if (v) S.results[m[0]] = v; else delete S.results[m[0]];
+      }
+      S.champion = champSel.value || null;
+      persist(); note('Tulokset tallennettu.');
+    }}}, 'Tallenna tulokset')));
+  wrap.append(resCard);
+
+  wrap.append(el('section', {class: 'card'}, el('h2', {}, 'Lukitus'),
+    el('div', {class: 'row'}, el('button', {class: 'sec', on: {click: () => {
+      S.locked = !S.locked; persist(); note(S.locked ? 'Veikkaukset lukittu.' : 'Veikkaukset avattu.');
+    }}}, S.locked ? 'Avaa veikkaukset' : 'Lukitse veikkaukset'))));
+
+  const backup = el('textarea', {rows: 3, placeholder: 'Varmuuskopio tulee tähän'});
+  wrap.append(el('section', {class: 'card'}, el('h2', {}, 'Varmuuskopio'),
+    el('p', {class: 'muted'}, 'Tiedot tallentuvat tämän selaimen muistiin. Ota varmuuskopio ennen selaimen tyhjentämistä.'),
+    el('div', {class: 'row'},
+      el('button', {class: 'sec', on: {click: () => { backup.value = JSON.stringify(S); note('Varmuuskopio luotu.'); }}}, 'Luo varmuuskopio'),
+      el('button', {class: 'sec', on: {click: () => {
+        try { const v = JSON.parse(backup.value); if (!Array.isArray(v.participants)) throw 0; S = v; persist(); note('Varmuuskopio palautettu.'); }
+        catch (e) { note('Varmuuskopio ei ole kelvollinen.', true); }
+      }}}, 'Palauta varmuuskopio')),
+    backup));
+  return wrap;
+}
+
+function leaderboard() {
+  const rows = S.participants.map(p => ({p, s: score(p)}))
+    .sort((a, b) => b.s.pts - a.s.pts || a.p.name.localeCompare(b.p.name, 'fi'));
+  const done = Object.keys(S.results).length;
+  return el('section', {class: 'card'}, el('h2', {}, 'Tulostaulu'),
+    el('p', {class: 'muted'}, 'Tulokset syötetty: ' + done + '/64' + (S.champion ? ' · Turnauksen voittaja: ' + S.champion : '')),
+    rows.length
+      ? el('table', {}, el('tr', {}, el('th', {}, 'Nimi'), el('th', {}, 'Pisteet'), el('th', {}, 'Oikein')),
+          rows.map(({p, s}) => el('tr', {}, el('td', {}, p.name), el('td', {}, String(s.pts)), el('td', {}, String(s.ok)))))
+      : el('p', {class: 'muted'}, 'Ei osallistujia vielä.'));
+}
+
+function render() {
+  app.replaceChildren();
+  app.append(el('div', {class: 'status' + (msg.err ? ' err' : '')}, msg.t));
+  if (hash === 'admin') {
+    app.append(adminView(), leaderboard());
+  } else if (hash.includes('.')) {
+    app.append(personalView(hash));
+  } else {
+    app.append(el('p', {class: 'muted'}, 'Avaa oma linkkisi, jonka organisaattori lähetti.'));
+  }
+}
+
+render();
+</script>
+</body>
+</html>
